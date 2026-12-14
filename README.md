@@ -12,24 +12,22 @@ For documentation please consult the [wiki](https://github.com/NamelessMC/Namele
 
 ## Compiling
 
-Requirements: Maven, JDK 11, JDK 17, git
+Use Maven and JDK 21 or newer. The Patriam build runs on JDK 25 and targets
+Java 21. Resolve `com.namelessmc:java-api:canary` from the maintained
+[Patriam Java API](https://github.com/Exophobias/Nameless-Java-API) in the
+same Maven repository. Check that the installed API jar matches the intended
+published build before packaging Link.
 
-`apt install maven openjdk-11-jdk openjdk-17-jdk git`
+From the Link checkout, run `mvn clean package` to test both role reconcilers,
+shared member requests, command registration and forum compatibility. The
+runtime artifact is `target/Nameless-Link.jar`.
 
-```sh
-git clone https://github.com/NamelessMC/Nameless-Java-API
-cd Nameless-Java-API
-# You may need to manually set JAVA_HOME to your JDK 11 installation
-mvn install
-cd ..
-
-git clone https://github.com/NamelessMC/Nameless-Link
-cd Nameless-Link
-# You may need to manually set JAVA_HOME to your JDK 17 installation
-mvn package
-cd target
-# find jar file here
-```
+The December 2026 dependency update includes upstream branch `5` through
+[`6f7f6a2`](https://github.com/NamelessMC/Nameless-Link/commit/6f7f6a283910bb1cf6d5f347634caf7ad4ae85b0).
+Keep [pgJDBC 42.7.15](https://github.com/pgjdbc/pgjdbc/releases/tag/REL42.7.15)
+or a newer compatible security release when syncing the fork. The dependency
+update leaves the forum API, identity checks, role mappings and runtime
+configuration unchanged.
 
 ## Patriam Linked role
 
